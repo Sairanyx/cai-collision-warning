@@ -19,6 +19,17 @@ A driver turning right often misses a cyclist coming up beside them. Both can ha
 |---|---|
 | <img src="pictures/demo.gif" alt="The prototype box is opened and its warning lights switch on" width="260"> | <img src="pictures/simulator.gif" alt="CAI detects a scooter, lights up the crossing and the car brakes" width="480"> |
 
+## Contributors
+
+<table>
+  <tr>
+    <td align="center" width="220"><a href="https://github.com/Sairanyx"><img src="https://github.com/Sairanyx.png?size=200" width="100" alt="Eduard Rednic"><br><b>Eduard Rednic</b></a><br>Camera detection, simulators, landing page</td>
+    <td align="center" width="220"><a href="https://github.com/jamartinot"><img src="https://github.com/jamartinot.png?size=200" width="100" alt="Jair Marttila"><br><b>Jair Marttila</b></a><br>Prototype lead, electronics, firmware</td>
+  </tr>
+</table>
+
+With **Ruwan Fernando** (research and interviews) and **Aziz Ullah** (3D and concept design). See [Team](#team) for who did what.
+
 ## How it works
 
 ![Three steps from our pitch: detects with a camera feed, predicts collision risk, warns by lighting the crossing and making a sound](pictures/how_it_works.png)
