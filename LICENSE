@@ -15,6 +15,9 @@ You may:
 
 Each author keeps the copyright to their own contributions.
 
+The camera/ folder is the exception: it is licensed under the GNU Affero General
+Public License v3.0, because it builds on Ultralytics YOLO. See camera/LICENSE.
+
 Third-party software is not covered by this notice and keeps its own licence.
 This includes Ultralytics YOLO (AGPL-3.0), ESP-IDF and its example files, and the
 Python packages listed in the requirements files. The crossing video in

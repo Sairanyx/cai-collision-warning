@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Eduard Rednic
+# SPDX-License-Identifier: AGPL-3.0-only
+
 import cv2
 import time
 import numpy as np
