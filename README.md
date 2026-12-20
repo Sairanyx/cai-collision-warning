@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Award-Best%20Idea%20%2F%20Technical%20Product-FAD60A?labelColor=0E1B2B" alt="Award: Best Idea %2F Technical Product">
   <img src="https://img.shields.io/badge/Hardware-ESP32--S3%20%7C%20LiDAR-FAD60A?labelColor=0E1B2B" alt="Hardware: ESP32--S3 %7C LiDAR">
   <img src="https://img.shields.io/badge/Vision-YOLOv8%20%7C%20ByteTrack-FAD60A?labelColor=0E1B2B" alt="Vision: YOLOv8 %7C ByteTrack">
-  <img src="https://img.shields.io/badge/Simulator-JavaScript%20%7C%20Pygame-FAD60A?labelColor=0E1B2B" alt="Simulator: JavaScript %7C Pygame">
+  <img src="https://img.shields.io/badge/Simulator-JavaScript%20%7C%20Pygame-FAD60A?labelColor=0E1B2B" alt="Simulator: JavaScript and Pygame">
 </p>
 
 **CAI is a roadside warning device. It spots a cyclist or scooter heading for a collision with a turning car and lights up the crossing before it happens.**
