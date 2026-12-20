@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Award-Best%20Idea%20%2F%20Technical%20Product-FAD60A?labelColor=0E1B2B" alt="Award: Best Idea %2F Technical Product">
   <img src="https://img.shields.io/badge/Hardware-ESP32--S3%20%7C%20LiDAR-FAD60A?labelColor=0E1B2B" alt="Hardware: ESP32--S3 %7C LiDAR">
   <img src="https://img.shields.io/badge/Vision-YOLOv8%20%7C%20ByteTrack-FAD60A?labelColor=0E1B2B" alt="Vision: YOLOv8 %7C ByteTrack">
-  <img src="https://img.shields.io/badge/Simulator-Pygame%20%7C%20Gymnasium-FAD60A?labelColor=0E1B2B" alt="Simulator: Pygame %7C Gymnasium">
+  <img src="https://img.shields.io/badge/Simulator-JavaScript%20%7C%20Pygame-FAD60A?labelColor=0E1B2B" alt="Simulator: JavaScript %7C Pygame">
 </p>
 
 **CAI is a roadside warning device. It spots a cyclist or scooter heading for a collision with a turning car and lights up the crossing before it happens.**
@@ -15,7 +15,7 @@ A driver turning right often misses a cyclist coming up beside them. Both can ha
 >
 > CAI won the jury's award for **best idea / technical product** at the final pitch on 25 March 2026.
 
-| The prototype | The browser simulator |
+| The prototype, built by Jair | The browser simulator |
 |---|---|
 | <img src="pictures/demo.gif" alt="The prototype box is opened and its warning lights switch on" width="260"> | <img src="pictures/simulator.gif" alt="CAI detects a scooter, lights up the crossing and the car brakes" width="480"> |
 
@@ -29,33 +29,39 @@ That is the full concept from our pitch. We built its parts as four separate dem
 |---|---|---|
 | [**LiDAR pole**](main) | Measures distance and speed, then switches on real warning lights | ESP32-S3, TF-Mini Plus, ESP-IDF, C |
 | [**Camera detection**](camera) | Tracks people, bikes and motorcycles and predicts where they are going | Python, YOLOv8, ByteTrack, OpenCV |
-| [**Pygame simulator**](simulator) | Replays the right hook, with you as the driver or with a trained agent | Pygame, Gymnasium, PPO |
-| [**Landing page**](docs/index.html) | Presents the idea, with a simulator that runs in the browser | HTML, CSS, JavaScript |
+| [**Browser simulator**](docs/index.html) | Replays the right hook with CAI on or off, inside our landing page | HTML, CSS, JavaScript |
+| [**Pygame simulator**](simulator) | The same scenario as a training environment for an AI driver | Pygame, Gymnasium, PPO |
 
 There are also [3D concept models](concept) of the device on a traffic light pole, for [OpenSCAD](https://openscad.org/), and the [pitch presentation](https://prezi.com/view/KKK2Usd1erZSGRLbJ95g/) on Prezi.
 
-## The Pygame simulator
+## The simulator
 
-A car and a cyclist approach the same crossing, both with a green light. You decide whether the car brakes.
+A car and a cyclist approach the same crossing, both with a green light. The speeds are the same in both runs: first with CAI off, then with CAI on.
 
-![The car turns and hits the cyclist, then in a second run it brakes and the cyclist passes safely](pictures/pygame.gif)
+![With CAI off the turning car hits the cyclist. With CAI on the crossing lights up, the car brakes and the collision is prevented](pictures/simulator_off_on.gif)
+
+It runs in the browser with nothing to install. Download the repository and open [docs/index.html](docs/index.html), then choose the speeds, pick a bike or a scooter and switch CAI on or off.
+
+<details>
+<summary><b>The Pygame version, for reinforcement learning</b></summary>
+
+Before the browser simulator there was a Python one. You drive the car and decide when to brake. It is also a Gymnasium environment, so an agent can learn to do the same.
 
 ```bash
 cd simulator
 pip install -r requirements.txt
-python sim.py --car-speed 32 --bike-speed 34
+python sim.py --car-speed 32 --bike-speed 34   # play it yourself
+python train_agent.py                          # train an agent
+python train_agent.py --eval                   # watch the agent
 ```
 
-| Key | Action |
-|---|---|
-| Space | Brake |
-| Enter | Keep going |
-| R | Restart |
-| Q | Quit |
+Space brakes, Enter keeps going, R restarts and Q quits. No trained model is included.
 
-The same scenario is also a reinforcement learning environment. `python train_agent.py` trains an agent to decide when to brake, and `python train_agent.py --eval` shows what it learned. No trained model is included.
+</details>
 
-## How the LiDAR pole decides
+## The LiDAR pole
+
+Jair Marttila designed, built and programmed the working prototype. The [full build notes](main/README.md) are in Jair's own words.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E1B2B','primaryTextColor':'#FAD60A','primaryBorderColor':'#FAD60A','lineColor':'#C9A800','edgeLabelBackground':'#183055','tertiaryTextColor':'#F4F0E8'}}}%%
@@ -84,7 +90,7 @@ TTC DANGER! Dist: 130 cm, Speed: 156 cm/s
 TTC DANGER! Dist: 107 cm, Speed: 224 cm/s
 ```
 
-## Hardware
+### Hardware
 
 | Part | Job |
 |---|---|
@@ -102,6 +108,24 @@ TTC DANGER! Dist: 107 cm, Speed: 224 cm/s
 | Blinking LED strip relay | GPIO 5 |
 | Floodlight relay | GPIO 6 |
 
+### The build
+
+| Inside the box | LiDAR and LED strip |
+|---|---|
+| ![Battery, relays, breadboard and ESP32 inside the box](pictures/inside.jpg) | ![LiDAR sensor and LED strip on the side of the box](pictures/lidar.jpg) |
+| An old filament box holds everything. Cardboard is easy to work with, and hot glue keeps the connections in place for field tests. | The LiDAR needs a clear line of sight, so it looks out through an opening in the side. |
+
+| ESP32-S3 | 100 W floodlight | Power switch |
+|---|---|---|
+| ![ESP32-S3 on the breadboard](pictures/esp32.jpg) | ![LED set into the box](pictures/floodlight.jpg) | ![Power switch on the box](pictures/switch.jpg) |
+| Reads the sensor and controls both lights. | The heatsink, fan and step-up driver sit inside. | Rated for 6 A, one reason the LED runs at about 60%. |
+
+**Heat test.** Under continuous load the LED reached **126 °C**. That is fine for short demos at 60%, but a permanent version needs a larger heatsink or better active cooling.
+
+| | |
+|---|---|
+| ![Thermal image with a maximum of 81.9 °C](pictures/thermal_fan.jpg) | ![Thermal image with a maximum of 125.8 °C](pictures/thermal_led.jpg) |
+
 <details>
 <summary><b>Wiring diagram</b></summary>
 
@@ -109,24 +133,7 @@ TTC DANGER! Dist: 107 cm, Speed: 224 cm/s
 
 </details>
 
-<details>
-<summary><b>More photos and the heat test</b></summary>
-
-| ESP32-S3 | Floodlight | Power switch |
-|---|---|---|
-| ![ESP32-S3 on the breadboard](pictures/esp32.jpg) | ![LED set into the box](pictures/floodlight.jpg) | ![Power switch on the box](pictures/switch.jpg) |
-
-The box is an old filament box. Cardboard is easy to cut and good enough for a demo.
-
-Under continuous load the LED reached **126 °C**. That is fine for short demos at 60%, but a permanent version needs better cooling.
-
-| | |
-|---|---|
-| ![Thermal image with a maximum of 81.9 °C](pictures/thermal_fan.jpg) | ![Thermal image with a maximum of 125.8 °C](pictures/thermal_led.jpg) |
-
-</details>
-
-## Run the other demos
+## Run it
 
 ### LiDAR pole
 
@@ -162,10 +169,6 @@ It uses your webcam and downloads the YOLO model on the first run. Press `q` to 
 
 The zones are set by hand for a 1280×720 picture, so edit them at the top of each file to match your camera. Speeds are in pixels per second and use the computer's clock, so they are only right for live video.
 
-### Landing page
-
-Open [docs/index.html](docs/index.html) in a browser. Set the speeds, switch CAI on or off and press **Run scenario**.
-
 ## What we learned
 
 - **Test the problem before the product.** We interviewed more than 20 cyclists, drivers and pedestrians. Two bus drivers brought up the right-hook blind spot without being asked.
@@ -178,6 +181,6 @@ Open [docs/index.html](docs/index.html) in a browser. Set the speeds, switch CAI
 | | |
 |---|---|
 | **Eduard Rednic** | Camera detection, simulators, landing page, logo and pitch |
-| **Jair Marttila** | Hardware, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
+| **Jair Marttila** | Built the prototype: electronics, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
 | **Ruwan Fernando** | Research and interviews |
 | **Aziz Ullah** | 3D and concept design, interviews |
