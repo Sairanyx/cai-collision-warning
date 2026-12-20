@@ -1,4 +1,4 @@
-> Original documentation of the LiDAR pole, written by **Jair Marttila**, who built the hardware and firmware. Only the photo paths have changed. For the whole project, see the [main README](../README.md).
+> Original documentation of the LiDAR pole, written by **Jair Marttila**, who led the hardware and wrote the firmware. Only the photo paths have changed. For the whole project, see the [main README](../README.md).
 
 # CAI Collision Awareness Indicator (ESP-IDF Prototype)
 

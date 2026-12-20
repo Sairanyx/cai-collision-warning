@@ -15,7 +15,7 @@ A driver turning right often misses a cyclist coming up beside them. Both can ha
 >
 > CAI won the jury's award for **best idea / technical product** at the final pitch on 25 March 2026.
 
-| The prototype, built by Jair | The browser simulator |
+| The prototype | The browser simulator |
 |---|---|
 | <img src="pictures/demo.gif" alt="The prototype box is opened and its warning lights switch on" width="260"> | <img src="pictures/simulator.gif" alt="CAI detects a scooter, lights up the crossing and the car brakes" width="480"> |
 
@@ -29,7 +29,7 @@ That is the full concept from our pitch. We built its parts as four separate dem
 |---|---|---|
 | [**LiDAR pole**](main) | Measures distance and speed, then switches on real warning lights | ESP32-S3, TF-Mini Plus, ESP-IDF, C |
 | [**Camera detection**](camera) | Tracks people, bikes and motorcycles and predicts where they are going | Python, YOLOv8, ByteTrack, OpenCV |
-| [**Browser simulator**](docs/index.html) | Replays the right hook with CAI on or off, inside our landing page | HTML, CSS, JavaScript |
+| [**Browser simulator**](https://sairanyx.github.io/cai-collision-warning/) | Replays the right hook with CAI on or off, inside our landing page | HTML, CSS, JavaScript |
 | [**Pygame simulator**](simulator) | The same scenario as a training environment for an AI driver | Pygame, Gymnasium, PPO |
 
 There are also [3D concept models](concept) of the device on a traffic light pole, for [OpenSCAD](https://openscad.org/), and the [pitch presentation](https://prezi.com/view/KKK2Usd1erZSGRLbJ95g/) on Prezi.
@@ -40,7 +40,7 @@ A car and a cyclist approach the same crossing, both with a green light. The spe
 
 ![With CAI off the turning car hits the cyclist. With CAI on the crossing lights up, the car brakes and the collision is prevented](pictures/simulator_off_on.gif)
 
-It runs in the browser with nothing to install. Download the repository and open [docs/index.html](docs/index.html), then choose the speeds, pick a bike or a scooter and switch CAI on or off.
+**[Try it in your browser](https://sairanyx.github.io/cai-collision-warning/)**, with nothing to install. Choose the speeds, pick a bike or a scooter and switch CAI on or off.
 
 <details>
 <summary><b>The Pygame version, for reinforcement learning</b></summary>
@@ -61,7 +61,7 @@ Space brakes, Enter keeps going, R restarts and Q quits. No trained model is inc
 
 ## The LiDAR pole
 
-Jair Marttila designed, built and programmed the working prototype. The [full build notes](main/README.md) are in Jair's own words.
+Jair Marttila led the hardware and wrote the firmware, and Eduard Rednic helped with the prototype. The [full build notes](main/README.md) are in Jair's own words.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E1B2B','primaryTextColor':'#FAD60A','primaryBorderColor':'#FAD60A','lineColor':'#C9A800','edgeLabelBackground':'#183055','tertiaryTextColor':'#F4F0E8'}}}%%
@@ -180,7 +180,7 @@ The zones are set by hand for a 1280×720 picture, so edit them at the top of ea
 
 | | |
 |---|---|
-| **Eduard Rednic** | Camera detection, simulators, landing page, logo and pitch |
-| **Jair Marttila** | Built the prototype: electronics, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
+| **Eduard Rednic** | Help with the prototype, camera detection, simulators, landing page, logo and pitch |
+| **Jair Marttila** | Prototype lead: electronics, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
 | **Ruwan Fernando** | Research and interviews |
 | **Aziz Ullah** | 3D and concept design, interviews |
