@@ -61,7 +61,7 @@ Space brakes, Enter keeps going, R restarts and Q quits. No trained model is inc
 
 ## The LiDAR pole
 
-Jair Marttila led the hardware and wrote the firmware, and Eduard Rednic helped with the prototype. The [full build notes](main/README.md) are in Jair's own words.
+Jair Marttila led the hardware and firmware. Eduard Rednic helped with the prototype and wrote some of the C code. The [full build notes](main/README.md) are in Jair's own words.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0E1B2B','primaryTextColor':'#FAD60A','primaryBorderColor':'#FAD60A','lineColor':'#C9A800','edgeLabelBackground':'#183055','tertiaryTextColor':'#F4F0E8'}}}%%
@@ -180,7 +180,7 @@ The zones are set by hand for a 1280×720 picture, so edit them at the top of ea
 
 | | |
 |---|---|
-| **Eduard Rednic** | Help with the prototype, camera detection, simulators, landing page, logo and pitch |
+| **Eduard Rednic** | Camera detection, simulators, landing page, logo and pitch. Also helped with the prototype and some of the C firmware |
 | **Jair Marttila** | Prototype lead: electronics, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
 | **Ruwan Fernando** | Research and interviews |
 | **Aziz Ullah** | 3D and concept design, interviews |
