@@ -11,7 +11,7 @@
 
 A driver turning right often misses a cyclist coming up beside them. Both can have a green light. This is called a right hook, and it is the situation CAI was designed for.
 
-> **A student demo project.** Four of us built CAI in spring 2026 for the *Startup!* course of Turku University of Applied Sciences and the University of Turku. The goal was to learn how a startup works: find a real problem, talk to people, build a prototype and pitch it. It is not a product and must not be used for real road safety.
+> **A student demo project.** Four of us built CAI in spring 2026 for the *Startup!* course of Turku University of Applied Sciences and the University of Turku. The goal was to learn by doing, both how a startup works and how to turn an idea into a working prototype. It is not a product and must not be used for real road safety.
 >
 > CAI won the jury's award for **best idea / technical product** at the final pitch on 25 March 2026.
 
@@ -23,16 +23,16 @@ A driver turning right often misses a cyclist coming up beside them. Both can ha
 
 ![Three steps from our pitch: detects with a camera feed, predicts collision risk, warns by lighting the crossing and making a sound](pictures/how_it_works.png)
 
-That is the full concept from our pitch. We built its parts as four separate demos, which are not connected to each other:
+That is the idea we pitched, and everything in this repository is part of it. We were learning as we went: how to find a real problem, talk to customers, build a prototype, test the technology and present it all as a startup. Each part answered a different question along the way:
 
-| Part | What it does | Made with |
+| Part | What it let us test | Made with |
 |---|---|---|
-| [**LiDAR pole**](main) | Measures distance and speed, then switches on real warning lights | ESP32-S3, TF-Mini Plus, ESP-IDF, C |
-| [**Camera detection**](camera) | Tracks people, bikes and motorcycles and predicts where they are going | Python, YOLOv8, ByteTrack, OpenCV |
-| [**Browser simulator**](https://sairanyx.github.io/cai-collision-warning/) | Replays the right hook with CAI on or off, inside our landing page | HTML, CSS, JavaScript |
-| [**Pygame simulator**](simulator) | The same scenario as a training environment for an AI driver | Pygame, Gymnasium, PPO |
+| [**LiDAR pole**](main) | Can a small device sense danger and warn people with real lights? | ESP32-S3, TF-Mini Plus, ESP-IDF, C |
+| [**Camera detection**](camera) | Can AI follow cyclists and predict where they are heading? | Python, YOLOv8, ByteTrack, OpenCV |
+| [**Browser simulator**](https://sairanyx.github.io/cai-collision-warning/) | Can we show anyone the problem and our solution in a few seconds? | HTML, CSS, JavaScript |
+| [**Pygame simulator**](simulator) | Can an AI driver learn when to brake in the same situation? | Pygame, Gymnasium, PPO |
 
-There are also [3D concept models](concept) of the device on a traffic light pole, for [OpenSCAD](https://openscad.org/), and the [pitch presentation](https://prezi.com/view/KKK2Usd1erZSGRLbJ95g/) on Prezi.
+Together they make up the CAI prototype. The next step would have been to join the camera and the warning lights in one device. There are also [3D concept models](concept) of the device on a traffic light pole, for [OpenSCAD](https://openscad.org/), and the [pitch presentation](https://prezi.com/view/KKK2Usd1erZSGRLbJ95g/) on Prezi.
 
 ## The simulator
 
