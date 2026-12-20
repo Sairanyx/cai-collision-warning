@@ -17,7 +17,8 @@ Each author keeps the copyright to their own contributions.
 
 Third-party software is not covered by this notice and keeps its own licence.
 This includes Ultralytics YOLO (AGPL-3.0), ESP-IDF and its example files, and the
-Python packages listed in the requirements files.
+Python packages listed in the requirements files. The crossing video in
+pictures/yolo_test.gif belongs to its original owner.
 
 The software and designs are provided "as is", without warranty of any kind. They
 are a student demonstration and must not be used for real road safety. The

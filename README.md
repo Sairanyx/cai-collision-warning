@@ -45,7 +45,7 @@ A car and a cyclist approach the same crossing, both with a green light. The spe
 <details>
 <summary><b>The Pygame version, for reinforcement learning</b></summary>
 
-Before the browser simulator there was a Python one. You drive the car and decide when to brake. It is also a Gymnasium environment, so an agent can learn to do the same.
+Before the browser simulator there was a Python one. You drive the car and decide when to brake. It is also a Gymnasium environment, so an agent can learn to do the same. The details are in the [simulator notes](simulator/README.md).
 
 ```bash
 cd simulator
@@ -58,6 +58,16 @@ python train_agent.py --eval                   # watch the agent
 Space brakes, Enter keeps going, R restarts and Q quits. No trained model is included.
 
 </details>
+
+## Camera detection with YOLO
+
+The pole only measures distance, so we also tested what a camera could do. YOLOv8 finds the people and bikes, ByteTrack follows each one, and the script draws a line to where they will be two seconds later.
+
+<p align="center"><img src="pictures/yolo_test.gif" alt="Cyclists on a crossing with a box, an ID and a predicted path drawn on each one" width="480"></p>
+
+This is a real test run on a video of a crossing, from 21 February 2026. It worked well enough to follow several cyclists at once and show where each one was heading. The warning zones were not set up for this video, so it shows tracking and prediction but no warning. Speeds (`v`) are in pixels per second.
+
+<sub>Test footage: St. Petersburg Police Department, Florida.</sub>
 
 ## The LiDAR pole
 
