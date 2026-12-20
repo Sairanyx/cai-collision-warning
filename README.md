@@ -184,3 +184,7 @@ The zones are set by hand for a 1280×720 picture, so edit them at the top of ea
 | **Jair Marttila** | Prototype lead: electronics, firmware and hardware documentation ([original repository](https://github.com/jamartinot/bicycle-collision-radar-pole)) |
 | **Ruwan Fernando** | Research and interviews |
 | **Aziz Ullah** | 3D and concept design, interviews |
+
+## Licence
+
+Copyright 2026 the CAI team. **All rights reserved.** You are welcome to look around and try the simulator, but please ask before using our code, designs, name or logo. See [LICENSE](LICENSE).
