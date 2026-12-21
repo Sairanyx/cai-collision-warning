@@ -211,3 +211,7 @@ The zones are set by hand for a 1280×720 picture, so edit them at the top of ea
 Copyright 2026 the CAI team. **All rights reserved.** You are welcome to look around and try the simulator, but please ask before using our code, designs, name or logo. See [LICENSE](LICENSE).
 
 The exception is the [camera](camera) folder, which is under [AGPL-3.0](camera/LICENSE) because it builds on Ultralytics YOLO.
+
+---
+
+Part of my portfolio. More projects and my studies: [journey-to-ai-robotics](https://github.com/Sairanyx/journey-to-ai-robotics)
